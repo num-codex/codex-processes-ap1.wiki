@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:modeler="http://camunda.org/schema/modeler/1.0" id="Definitions_0c8h47a" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.8.1" modeler:executionPlatform="Camunda Platform" modeler:executionPlatformVersion="7.15.0">
+  <bpmn:collaboration id="Collaboration_1vsb84s">
+    <bpmn:participant id="Participant_1j3n2pc" name="DIC Trigger Process" processRef="Process_0m8kaqo" />
+    <bpmn:participant id="Participant_1mis5s6" name="DIC Send Process" processRef="Process_00v9h1e" />
+    <bpmn:participant id="Participant_15llwlm" name="GTH Translate Process" processRef="Process_1rr6zl0" />
+    <bpmn:participant id="Participant_1d96auu" name="CRR Receive Process" processRef="Process_0naecqj" />
+    <bpmn:messageFlow id="Flow_0gmz9rl" sourceRef="Activity_0kxzvmh" targetRef="Event_0pzlgum" />
+    <bpmn:messageFlow id="Flow_1l62c6g" sourceRef="Event_09isvd3" targetRef="Event_1etaqbw" />
+    <bpmn:messageFlow id="Flow_1m8e1sl" sourceRef="Event_00668ta" targetRef="Event_0pndow2" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_0m8kaqo" isExecutable="true">
+    <bpmn:serviceTask id="Activity_0hb6lta" name="find new data" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.FindNewData">
+      <bpmn:incoming>Flow_0o8a7hg</bpmn:incoming>
+      <bpmn:outgoing>Flow_1gd2x3j</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sendTask id="Activity_0kxzvmh" name="start send process" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.message.StartSendProcess">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="processDefinitionKey">dataSend</camunda:inputParameter>
+          <camunda:inputParameter name="versionTag">0.3.2</camunda:inputParameter>
+          <camunda:inputParameter name="messageName">startDataSend</camunda:inputParameter>
+          <camunda:inputParameter name="profile">http://www.netzwerk-universitaetsmedizin.de/fhir/StructureDefinition/task-start-data-send</camunda:inputParameter>
+        </camunda:inputOutput>
+        <camunda:properties>
+          <camunda:property name="dsf.end.listener" value="false" />
+        </camunda:properties>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1gd2x3j</bpmn:incoming>
+      <bpmn:outgoing>Flow_0csfo14</bpmn:outgoing>
+      <bpmn:multiInstanceLoopCharacteristics camunda:collection="${patientReferenceList.references}" camunda:elementVariable="patientReference" />
+    </bpmn:sendTask>
+    <bpmn:endEvent id="Event_1gqu0ug">
+      <bpmn:incoming>Flow_0er2hvk</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_0hzoo1s">
+      <bpmn:incoming>Flow_08mlny1</bpmn:incoming>
+      <bpmn:incoming>Flow_18yzygw</bpmn:incoming>
+      <bpmn:outgoing>Flow_0o8a7hg</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1jn027d</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:startEvent id="Event_1lwkhws" name="start data trigger process">
+      <bpmn:outgoing>Flow_10svrcz</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0fya2md" messageRef="Message_00x8e5m" />
+    </bpmn:startEvent>
+    <bpmn:parallelGateway id="Gateway_1jesr8r">
+      <bpmn:incoming>Flow_04bfhko</bpmn:incoming>
+      <bpmn:outgoing>Flow_18yzygw</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1popli9</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:intermediateCatchEvent id="Event_1vdbq0c" name="wait 24h">
+      <bpmn:incoming>Flow_0ejdeu0</bpmn:incoming>
+      <bpmn:outgoing>Flow_08mlny1</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="TimerEventDefinition_0x1vgc4">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT24H</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:parallelGateway id="Gateway_1t8ls9z">
+      <bpmn:incoming>Flow_12i11gx</bpmn:incoming>
+      <bpmn:incoming>Flow_0w5iz34</bpmn:incoming>
+      <bpmn:outgoing>Flow_0gbhc66</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:exclusiveGateway id="Gateway_1x99bj2">
+      <bpmn:incoming>Flow_0csfo14</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ejdeu0</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0sb3aip</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:subProcess id="Activity_0lt0mty">
+      <bpmn:incoming>Flow_1popli9</bpmn:incoming>
+      <bpmn:outgoing>Flow_12i11gx</bpmn:outgoing>
+      <bpmn:startEvent id="Event_1ioa1rg">
+        <bpmn:outgoing>Flow_1g6cn6n</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="Activity_0sw0wiz" name="stop timer" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.StopTimer">
+        <bpmn:incoming>Flow_0228rul</bpmn:incoming>
+        <bpmn:outgoing>Flow_1kvsf82</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:intermediateCatchEvent id="Event_0ourbmr" name="stop data trigger process">
+        <bpmn:incoming>Flow_1g6cn6n</bpmn:incoming>
+        <bpmn:outgoing>Flow_0228rul</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="MessageEventDefinition_06q8vj7" messageRef="Message_0wmkp1u" />
+      </bpmn:intermediateCatchEvent>
+      <bpmn:endEvent id="Event_050d5jx">
+        <bpmn:incoming>Flow_1kvsf82</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="Flow_1kvsf82" sourceRef="Activity_0sw0wiz" targetRef="Event_050d5jx" />
+      <bpmn:sequenceFlow id="Flow_1g6cn6n" sourceRef="Event_1ioa1rg" targetRef="Event_0ourbmr" />
+      <bpmn:sequenceFlow id="Flow_0228rul" sourceRef="Event_0ourbmr" targetRef="Activity_0sw0wiz" />
+    </bpmn:subProcess>
+    <bpmn:serviceTask id="Activity_1a1oqnj" name="start timer" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.StartTimer">
+      <bpmn:incoming>Flow_10svrcz</bpmn:incoming>
+      <bpmn:outgoing>Flow_04bfhko</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_13z8r1n" name="save last export-to" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.SaveLastExportTo">
+      <bpmn:incoming>Flow_0gbhc66</bpmn:incoming>
+      <bpmn:outgoing>Flow_0er2hvk</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_03590yj">
+      <bpmn:incoming>Flow_1jn027d</bpmn:incoming>
+      <bpmn:incoming>Flow_0sb3aip</bpmn:incoming>
+      <bpmn:outgoing>Flow_0w5iz34</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0o8a7hg" sourceRef="Gateway_0hzoo1s" targetRef="Activity_0hb6lta">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!stopTimer}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1gd2x3j" sourceRef="Activity_0hb6lta" targetRef="Activity_0kxzvmh" />
+    <bpmn:sequenceFlow id="Flow_0csfo14" sourceRef="Activity_0kxzvmh" targetRef="Gateway_1x99bj2" />
+    <bpmn:sequenceFlow id="Flow_0er2hvk" sourceRef="Activity_13z8r1n" targetRef="Event_1gqu0ug" />
+    <bpmn:sequenceFlow id="Flow_08mlny1" sourceRef="Event_1vdbq0c" targetRef="Gateway_0hzoo1s" />
+    <bpmn:sequenceFlow id="Flow_18yzygw" sourceRef="Gateway_1jesr8r" targetRef="Gateway_0hzoo1s" />
+    <bpmn:sequenceFlow id="Flow_1jn027d" name="stop timer set" sourceRef="Gateway_0hzoo1s" targetRef="Gateway_03590yj">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${stopTimer}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_10svrcz" sourceRef="Event_1lwkhws" targetRef="Activity_1a1oqnj" />
+    <bpmn:sequenceFlow id="Flow_04bfhko" sourceRef="Activity_1a1oqnj" targetRef="Gateway_1jesr8r" />
+    <bpmn:sequenceFlow id="Flow_1popli9" sourceRef="Gateway_1jesr8r" targetRef="Activity_0lt0mty" />
+    <bpmn:sequenceFlow id="Flow_0ejdeu0" sourceRef="Gateway_1x99bj2" targetRef="Event_1vdbq0c">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!stopTimer}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_12i11gx" sourceRef="Activity_0lt0mty" targetRef="Gateway_1t8ls9z" />
+    <bpmn:sequenceFlow id="Flow_0w5iz34" sourceRef="Gateway_03590yj" targetRef="Gateway_1t8ls9z" />
+    <bpmn:sequenceFlow id="Flow_0gbhc66" sourceRef="Gateway_1t8ls9z" targetRef="Activity_13z8r1n" />
+    <bpmn:sequenceFlow id="Flow_0sb3aip" name="stop timer set" sourceRef="Gateway_1x99bj2" targetRef="Gateway_03590yj">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${stopTimer}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmn:process id="Process_00v9h1e" isExecutable="true">
+    <bpmn:startEvent id="Event_0pzlgum" name="start data send process">
+      <bpmn:outgoing>Flow_0r1ztkh</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0e625jo" messageRef="Message_0g27b0z" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_06wxngs" name="check consent" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.CheckConsent">
+      <bpmn:incoming>Flow_1yvjizo</bpmn:incoming>
+      <bpmn:outgoing>Flow_1sqsk6r</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_0bjclla">
+      <bpmn:incoming>Flow_1kecxx5</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_1fw5tgf" name="handle no consent usage and transfer" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.HandleNoConsentUsageAndTransfer">
+      <bpmn:incoming>Flow_1gsgzex</bpmn:incoming>
+      <bpmn:outgoing>Flow_1kecxx5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_0xntipk" name="extract patient reference" camunda:asyncAfter="true" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.ExtractPatientReference">
+      <bpmn:incoming>Flow_0r1ztkh</bpmn:incoming>
+      <bpmn:outgoing>Flow_1yvjizo</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_0l3cpa2">
+      <bpmn:incoming>Flow_04toilj</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_0ta3brv" name="no consent" sourceRef="Gateway_14v2biz" targetRef="Activity_1h0yb05">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!idatMergeGranted}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_04toilj" sourceRef="Activity_1h0yb05" targetRef="Event_0l3cpa2" />
+    <bpmn:sequenceFlow id="Flow_0gedbho" name="consent given to merge data" sourceRef="Gateway_14v2biz" targetRef="Activity_0n4rpeg">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${idatMergeGranted}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1kecxx5" sourceRef="Activity_1fw5tgf" targetRef="Event_0bjclla" />
+    <bpmn:sequenceFlow id="Flow_1gsgzex" name="no consent" sourceRef="Gateway_1ug31dv" targetRef="Activity_1fw5tgf">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!usageAndTransferGranted}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0lw5erx" name="psn identifier" sourceRef="Gateway_0miwebw" targetRef="Gateway_1ug31dv">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${patientReference.hasIdentifier() &amp;&amp; !patientReference.hasAbsoluteReference()}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1gy18ig" sourceRef="Activity_0n4rpeg" targetRef="Gateway_1ug31dv" />
+    <bpmn:sequenceFlow id="Flow_11slp4r" name="consent given to use and transfer data" sourceRef="Gateway_1ug31dv" targetRef="Activity_1uxp9if">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${usageAndTransferGranted}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1sqsk6r" sourceRef="Activity_06wxngs" targetRef="Gateway_0miwebw" />
+    <bpmn:sequenceFlow id="Flow_1yvjizo" sourceRef="Activity_0xntipk" targetRef="Activity_06wxngs" />
+    <bpmn:sequenceFlow id="Flow_0r1ztkh" sourceRef="Event_0pzlgum" targetRef="Activity_0xntipk" />
+    <bpmn:serviceTask id="Activity_0n4rpeg" name="resolve psn" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.ResolvePseudonym">
+      <bpmn:incoming>Flow_0gedbho</bpmn:incoming>
+      <bpmn:outgoing>Flow_1gy18ig</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_1ug31dv">
+      <bpmn:incoming>Flow_1gy18ig</bpmn:incoming>
+      <bpmn:incoming>Flow_0lw5erx</bpmn:incoming>
+      <bpmn:outgoing>Flow_11slp4r</bpmn:outgoing>
+      <bpmn:outgoing>Flow_1gsgzex</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Activity_1uxp9if" name="read data" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.ReadData">
+      <bpmn:incoming>Flow_11slp4r</bpmn:incoming>
+      <bpmn:outgoing>Flow_1mqfoi2</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_138im9e" name="validate data" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.ValidateData">
+      <bpmn:incoming>Flow_1mqfoi2</bpmn:incoming>
+      <bpmn:outgoing>Flow_1g8nley</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_13nfzsn" name="encrypt data" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.EncryptData">
+      <bpmn:incoming>Flow_1g8nley</bpmn:incoming>
+      <bpmn:outgoing>Flow_0e02sjq</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_1d7wc10" name="store data for transfer hub" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.StoreDataForTransferHub">
+      <bpmn:incoming>Flow_0e02sjq</bpmn:incoming>
+      <bpmn:outgoing>Flow_1igwti4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="Flow_1mqfoi2" sourceRef="Activity_1uxp9if" targetRef="Activity_138im9e" />
+    <bpmn:sequenceFlow id="Flow_1igwti4" sourceRef="Activity_1d7wc10" targetRef="Event_09isvd3" />
+    <bpmn:sequenceFlow id="Flow_1g8nley" sourceRef="Activity_138im9e" targetRef="Activity_13nfzsn" />
+    <bpmn:sequenceFlow id="Flow_0e02sjq" sourceRef="Activity_13nfzsn" targetRef="Activity_1d7wc10" />
+    <bpmn:serviceTask id="Activity_1h0yb05" name="handle no consent idat merge" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.HandleNoConsentIdatMerge">
+      <bpmn:incoming>Flow_0ta3brv</bpmn:incoming>
+      <bpmn:outgoing>Flow_04toilj</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_09isvd3" name="start data translate process">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="processDefinitionKey">dataTranslate</camunda:inputParameter>
+          <camunda:inputParameter name="versionTag">0.3.2</camunda:inputParameter>
+          <camunda:inputParameter name="messageName">startDataTranslate</camunda:inputParameter>
+          <camunda:inputParameter name="profile">http://www.netzwerk-universitaetsmedizin.de/fhir/StructureDefinition/task-start-data-translate</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1igwti4</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_0vlbd6x" messageRef="Message_1fn0ma0" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.message.StartTranslateProcess" />
+    </bpmn:endEvent>
+    <bpmn:exclusiveGateway id="Gateway_0miwebw">
+      <bpmn:incoming>Flow_1sqsk6r</bpmn:incoming>
+      <bpmn:outgoing>Flow_0lw5erx</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0g1v88h</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:exclusiveGateway id="Gateway_14v2biz">
+      <bpmn:incoming>Flow_0g1v88h</bpmn:incoming>
+      <bpmn:outgoing>Flow_0gedbho</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0ta3brv</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_0g1v88h" name="absolut patient reference" sourceRef="Gateway_0miwebw" targetRef="Gateway_14v2biz">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!patientReference.hasIdentifier() &amp;&amp; patientReference.hasAbsoluteReference()}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmn:process id="Process_1rr6zl0" isExecutable="true">
+    <bpmn:startEvent id="Event_1etaqbw" name="start data translate process">
+      <bpmn:outgoing>Flow_1iwxq5j</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1aqsa14" messageRef="Message_1cldfl9" />
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_0gya5cj" name="download data from dic" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.DownloadDataFromDic">
+      <bpmn:incoming>Flow_1iwxq5j</bpmn:incoming>
+      <bpmn:outgoing>Flow_0vgt53b</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_06dsbc2" name="replace pseudonym" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.ReplacePseudonym">
+      <bpmn:incoming>Flow_0vgt53b</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ruzz5v</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_1aogztb" name="store data for crr" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.StoreDataForCrr">
+      <bpmn:incoming>Flow_0ruzz5v</bpmn:incoming>
+      <bpmn:outgoing>Flow_0btsewv</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_00668ta" name="start receive process">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="processDefinitionKey">dataReceive</camunda:inputParameter>
+          <camunda:inputParameter name="versionTag">0.3.2</camunda:inputParameter>
+          <camunda:inputParameter name="messageName">startDataReceive</camunda:inputParameter>
+          <camunda:inputParameter name="profile">http://www.netzwerk-universitaetsmedizin.de/fhir/StructureDefinition/task-start-data-receive</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0btsewv</bpmn:incoming>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1beuzhq" messageRef="Message_0sxnbjy" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.message.StartReceiveProcess" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1iwxq5j" sourceRef="Event_1etaqbw" targetRef="Activity_0gya5cj" />
+    <bpmn:sequenceFlow id="Flow_0vgt53b" sourceRef="Activity_0gya5cj" targetRef="Activity_06dsbc2" />
+    <bpmn:sequenceFlow id="Flow_0ruzz5v" sourceRef="Activity_06dsbc2" targetRef="Activity_1aogztb" />
+    <bpmn:sequenceFlow id="Flow_0btsewv" sourceRef="Activity_1aogztb" targetRef="Event_00668ta" />
+  </bpmn:process>
+  <bpmn:message id="Message_00x8e5m" name="startDataTrigger" />
+  <bpmn:message id="Message_0wmkp1u" name="stopDataTrigger" />
+  <bpmn:message id="Message_0g27b0z" name="startDataSend" />
+  <bpmn:message id="Message_1fn0ma0" name="startDataTranslate" />
+  <bpmn:message id="Message_01bxlyf" name="startDataReceive" />
+  <bpmn:message id="Message_1cldfl9" name="startDataTranslate" />
+  <bpmn:message id="Message_0sxnbjy" name="startDataReceive" />
+  <bpmn:process id="Process_0naecqj" isExecutable="true">
+    <bpmn:sequenceFlow id="Flow_03olisn" sourceRef="Activity_0y59uzd" targetRef="Event_156l10z" />
+    <bpmn:sequenceFlow id="Flow_10hebqw" sourceRef="Activity_0ta51i5" targetRef="Activity_0y59uzd" />
+    <bpmn:sequenceFlow id="Flow_1rpvor6" sourceRef="Activity_16wvvi9" targetRef="Activity_0ta51i5" />
+    <bpmn:sequenceFlow id="Flow_1i23yyb" sourceRef="Event_0pndow2" targetRef="Activity_16wvvi9" />
+    <bpmn:serviceTask id="Activity_0y59uzd" name="insert data into codex" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.InsertDataIntoCodex">
+      <bpmn:incoming>Flow_10hebqw</bpmn:incoming>
+      <bpmn:outgoing>Flow_03olisn</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_156l10z">
+      <bpmn:incoming>Flow_03olisn</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="Activity_0ta51i5" name="decrypt data" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.DecryptData">
+      <bpmn:incoming>Flow_1rpvor6</bpmn:incoming>
+      <bpmn:outgoing>Flow_10hebqw</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Activity_16wvvi9" name="download data from transfer hub" camunda:class="de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.service.DownloadDataFromTransferHub">
+      <bpmn:incoming>Flow_1i23yyb</bpmn:incoming>
+      <bpmn:outgoing>Flow_1rpvor6</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:startEvent id="Event_0pndow2" name="start data receive process">
+      <bpmn:outgoing>Flow_1i23yyb</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_02sgffm" messageRef="Message_01bxlyf" />
+    </bpmn:startEvent>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1vsb84s">
+      <bpmndi:BPMNShape id="Participant_1j3n2pc_di" bpmnElement="Participant_1j3n2pc" isHorizontal="true">
+        <dc:Bounds x="200" y="80" width="1720" height="400" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0sb3aip_di" bpmnElement="Flow_0sb3aip">
+        <di:waypoint x="1155" y="210" />
+        <di:waypoint x="1237" y="210" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1156" y="195" width="67" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gbhc66_di" bpmnElement="Flow_0gbhc66">
+        <di:waypoint x="1415" y="210" />
+        <di:waypoint x="1482" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0w5iz34_di" bpmnElement="Flow_0w5iz34">
+        <di:waypoint x="1287" y="210" />
+        <di:waypoint x="1365" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12i11gx_di" bpmnElement="Flow_12i11gx">
+        <di:waypoint x="958" y="403" />
+        <di:waypoint x="1390" y="403" />
+        <di:waypoint x="1390" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ejdeu0_di" bpmnElement="Flow_0ejdeu0">
+        <di:waypoint x="1130" y="235" />
+        <di:waypoint x="1130" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1popli9_di" bpmnElement="Flow_1popli9">
+        <di:waypoint x="580" y="235" />
+        <di:waypoint x="580" y="343" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04bfhko_di" bpmnElement="Flow_04bfhko">
+        <di:waypoint x="470" y="210" />
+        <di:waypoint x="555" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10svrcz_di" bpmnElement="Flow_10svrcz">
+        <di:waypoint x="308" y="210" />
+        <di:waypoint x="370" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1jn027d_di" bpmnElement="Flow_1jn027d">
+        <di:waypoint x="690" y="185" />
+        <di:waypoint x="690" y="113" />
+        <di:waypoint x="1262" y="113" />
+        <di:waypoint x="1262" y="185" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="691" y="98" width="67" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18yzygw_di" bpmnElement="Flow_18yzygw">
+        <di:waypoint x="605" y="210" />
+        <di:waypoint x="665" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08mlny1_di" bpmnElement="Flow_08mlny1">
+        <di:waypoint x="1112" y="293" />
+        <di:waypoint x="690" y="293" />
+        <di:waypoint x="690" y="235" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0er2hvk_di" bpmnElement="Flow_0er2hvk">
+        <di:waypoint x="1582" y="210" />
+        <di:waypoint x="1664" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0csfo14_di" bpmnElement="Flow_0csfo14">
+        <di:waypoint x="1040" y="210" />
+        <di:waypoint x="1105" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gd2x3j_di" bpmnElement="Flow_1gd2x3j">
+        <di:waypoint x="868" y="210" />
+        <di:waypoint x="940" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0o8a7hg_di" bpmnElement="Flow_0o8a7hg">
+        <di:waypoint x="715" y="210" />
+        <di:waypoint x="768" y="210" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Activity_0hb6lta_di" bpmnElement="Activity_0hb6lta">
+        <dc:Bounds x="768" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0kxzvmh_di" bpmnElement="Activity_0kxzvmh">
+        <dc:Bounds x="940" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1gqu0ug_di" bpmnElement="Event_1gqu0ug">
+        <dc:Bounds x="1664" y="192" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0hzoo1s_di" bpmnElement="Gateway_0hzoo1s" isMarkerVisible="true">
+        <dc:Bounds x="665" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1lwkhws_di" bpmnElement="Event_1lwkhws">
+        <dc:Bounds x="272" y="192" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="252" y="235" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1jesr8r_di" bpmnElement="Gateway_1jesr8r">
+        <dc:Bounds x="555" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1vdbq0c_di" bpmnElement="Event_1vdbq0c">
+        <dc:Bounds x="1112" y="275" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1159" y="286" width="41" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1t8ls9z_di" bpmnElement="Gateway_1t8ls9z">
+        <dc:Bounds x="1365" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1x99bj2_di" bpmnElement="Gateway_1x99bj2" isMarkerVisible="true">
+        <dc:Bounds x="1105" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0lt0mty_di" bpmnElement="Activity_0lt0mty" isExpanded="true">
+        <dc:Bounds x="530" y="343" width="428" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0228rul_di" bpmnElement="Flow_0228rul">
+        <di:waypoint x="698" y="403" />
+        <di:waypoint x="750" y="403" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g6cn6n_di" bpmnElement="Flow_1g6cn6n">
+        <di:waypoint x="596" y="403" />
+        <di:waypoint x="662" y="403" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1kvsf82_di" bpmnElement="Flow_1kvsf82">
+        <di:waypoint x="850" y="403" />
+        <di:waypoint x="902" y="403" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_1ioa1rg_di" bpmnElement="Event_1ioa1rg">
+        <dc:Bounds x="560" y="385" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0sw0wiz_di" bpmnElement="Activity_0sw0wiz">
+        <dc:Bounds x="750" y="363" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0ourbmr_di" bpmnElement="Event_0ourbmr">
+        <dc:Bounds x="662" y="385" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="641" y="428" width="80" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_050d5jx_di" bpmnElement="Event_050d5jx">
+        <dc:Bounds x="902" y="385" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1a1oqnj_di" bpmnElement="Activity_1a1oqnj">
+        <dc:Bounds x="370" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_13z8r1n_di" bpmnElement="Activity_13z8r1n">
+        <dc:Bounds x="1482" y="170" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_03590yj_di" bpmnElement="Gateway_03590yj" isMarkerVisible="true">
+        <dc:Bounds x="1237" y="185" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_1mis5s6_di" bpmnElement="Participant_1mis5s6" isHorizontal="true">
+        <dc:Bounds x="200" y="538" width="1720" height="420" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0ta3brv_di" bpmnElement="Flow_0ta3brv">
+        <di:waypoint x="734" y="773" />
+        <di:waypoint x="734" y="888" />
+        <di:waypoint x="865" y="888" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="740" y="779" width="54" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04toilj_di" bpmnElement="Flow_04toilj">
+        <di:waypoint x="965" y="888" />
+        <di:waypoint x="1032" y="888" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gedbho_di" bpmnElement="Flow_0gedbho">
+        <di:waypoint x="759" y="748" />
+        <di:waypoint x="865" y="748" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="762" y="716" width="81" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1kecxx5_di" bpmnElement="Flow_1kecxx5">
+        <di:waypoint x="1260" y="748" />
+        <di:waypoint x="1342" y="748" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gsgzex_di" bpmnElement="Flow_1gsgzex">
+        <di:waypoint x="1054" y="633" />
+        <di:waypoint x="1054" y="748" />
+        <di:waypoint x="1160" y="748" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1061" y="638" width="54" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0lw5erx_di" bpmnElement="Flow_0lw5erx">
+        <di:waypoint x="759" y="608" />
+        <di:waypoint x="1029" y="608" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="761" y="588" width="63" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1gy18ig_di" bpmnElement="Flow_1gy18ig">
+        <di:waypoint x="965" y="748" />
+        <di:waypoint x="990" y="748" />
+        <di:waypoint x="990" y="608" />
+        <di:waypoint x="1029" y="608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11slp4r_di" bpmnElement="Flow_11slp4r">
+        <di:waypoint x="1079" y="608" />
+        <di:waypoint x="1172" y="608" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1075" y="564" width="81" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1sqsk6r_di" bpmnElement="Flow_1sqsk6r">
+        <di:waypoint x="650" y="608" />
+        <di:waypoint x="709" y="608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1yvjizo_di" bpmnElement="Flow_1yvjizo">
+        <di:waypoint x="480" y="608" />
+        <di:waypoint x="550" y="608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0r1ztkh_di" bpmnElement="Flow_0r1ztkh">
+        <di:waypoint x="308" y="608" />
+        <di:waypoint x="380" y="608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1mqfoi2_di" bpmnElement="Flow_1mqfoi2">
+        <di:waypoint x="1272" y="608" />
+        <di:waypoint x="1332" y="608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1igwti4_di" bpmnElement="Flow_1igwti4">
+        <di:waypoint x="1752" y="608" />
+        <di:waypoint x="1806" y="608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1g8nley_di" bpmnElement="Flow_1g8nley">
+        <di:waypoint x="1432" y="608" />
+        <di:waypoint x="1492" y="608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0e02sjq_di" bpmnElement="Flow_0e02sjq">
+        <di:waypoint x="1592" y="608" />
+        <di:waypoint x="1652" y="608" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0g1v88h_di" bpmnElement="Flow_0g1v88h">
+        <di:waypoint x="734" y="633" />
+        <di:waypoint x="734" y="723" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="740" y="637" width="72" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_0pzlgum_di" bpmnElement="Event_0pzlgum">
+        <dc:Bounds x="272" y="590" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="254" y="633" width="73" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_06wxngs_di" bpmnElement="Activity_06wxngs">
+        <dc:Bounds x="550" y="568" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0bjclla_di" bpmnElement="Event_0bjclla">
+        <dc:Bounds x="1342" y="730" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1fw5tgf_di" bpmnElement="Activity_1fw5tgf">
+        <dc:Bounds x="1160" y="708" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0xntipk_di" bpmnElement="Activity_0xntipk">
+        <dc:Bounds x="380" y="568" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0l3cpa2_di" bpmnElement="Event_0l3cpa2">
+        <dc:Bounds x="1032" y="870" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0n4rpeg_di" bpmnElement="Activity_0n4rpeg">
+        <dc:Bounds x="865" y="708" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1ug31dv_di" bpmnElement="Gateway_1ug31dv" isMarkerVisible="true">
+        <dc:Bounds x="1029" y="583" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1uxp9if_di" bpmnElement="Activity_1uxp9if">
+        <dc:Bounds x="1172" y="568" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_138im9e_di" bpmnElement="Activity_138im9e">
+        <dc:Bounds x="1332" y="568" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_13nfzsn_di" bpmnElement="Activity_13nfzsn">
+        <dc:Bounds x="1492" y="568" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1d7wc10_di" bpmnElement="Activity_1d7wc10">
+        <dc:Bounds x="1652" y="568" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1h0yb05_di" bpmnElement="Activity_1h0yb05">
+        <dc:Bounds x="865" y="848" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_09isvd3_di" bpmnElement="Event_09isvd3">
+        <dc:Bounds x="1806" y="590" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1782" y="557.5" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0miwebw_di" bpmnElement="Gateway_0miwebw" isMarkerVisible="true">
+        <dc:Bounds x="709" y="583" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_14v2biz_di" bpmnElement="Gateway_14v2biz" isMarkerVisible="true">
+        <dc:Bounds x="709" y="723" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_15llwlm_di" bpmnElement="Participant_15llwlm" isHorizontal="true">
+        <dc:Bounds x="200" y="1018" width="1720" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1iwxq5j_di" bpmnElement="Flow_1iwxq5j">
+        <di:waypoint x="311" y="1103" />
+        <di:waypoint x="366" y="1103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0vgt53b_di" bpmnElement="Flow_0vgt53b">
+        <di:waypoint x="466" y="1103" />
+        <di:waypoint x="526" y="1103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ruzz5v_di" bpmnElement="Flow_0ruzz5v">
+        <di:waypoint x="626" y="1103" />
+        <di:waypoint x="686" y="1103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0btsewv_di" bpmnElement="Flow_0btsewv">
+        <di:waypoint x="786" y="1103" />
+        <di:waypoint x="848" y="1103" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_1etaqbw_di" bpmnElement="Event_1etaqbw">
+        <dc:Bounds x="275" y="1085" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="253" y="1128" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0gya5cj_di" bpmnElement="Activity_0gya5cj">
+        <dc:Bounds x="366" y="1063" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_06dsbc2_di" bpmnElement="Activity_06dsbc2">
+        <dc:Bounds x="526" y="1063" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1aogztb_di" bpmnElement="Activity_1aogztb">
+        <dc:Bounds x="686" y="1063" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_00668ta_di" bpmnElement="Event_00668ta">
+        <dc:Bounds x="848" y="1085" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="836" y="1047.5" width="60" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_1d96auu_di" bpmnElement="Participant_1d96auu" isHorizontal="true">
+        <dc:Bounds x="200" y="1244" width="1720" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1i23yyb_di" bpmnElement="Flow_1i23yyb">
+        <di:waypoint x="311" y="1324" />
+        <di:waypoint x="366" y="1324" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1rpvor6_di" bpmnElement="Flow_1rpvor6">
+        <di:waypoint x="466" y="1324" />
+        <di:waypoint x="526" y="1324" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10hebqw_di" bpmnElement="Flow_10hebqw">
+        <di:waypoint x="626" y="1324" />
+        <di:waypoint x="686" y="1324" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_03olisn_di" bpmnElement="Flow_03olisn">
+        <di:waypoint x="786" y="1324" />
+        <di:waypoint x="848" y="1324" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_0pndow2_di" bpmnElement="Event_0pndow2">
+        <dc:Bounds x="275" y="1306" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="252" y="1349" width="85" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_16wvvi9_di" bpmnElement="Activity_16wvvi9">
+        <dc:Bounds x="366" y="1284" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0ta51i5_di" bpmnElement="Activity_0ta51i5">
+        <dc:Bounds x="526" y="1284" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_156l10z_di" bpmnElement="Event_156l10z">
+        <dc:Bounds x="848" y="1306" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0y59uzd_di" bpmnElement="Activity_0y59uzd">
+        <dc:Bounds x="686" y="1284" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0gmz9rl_di" bpmnElement="Flow_0gmz9rl">
+        <di:waypoint x="990" y="250" />
+        <di:waypoint x="990" y="510" />
+        <di:waypoint x="290" y="510" />
+        <di:waypoint x="290" y="590" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1l62c6g_di" bpmnElement="Flow_1l62c6g">
+        <di:waypoint x="1824" y="626" />
+        <di:waypoint x="1824" y="988" />
+        <di:waypoint x="293" y="988" />
+        <di:waypoint x="293" y="1085" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1m8e1sl_di" bpmnElement="Flow_1m8e1sl">
+        <di:waypoint x="866" y="1121" />
+        <di:waypoint x="866" y="1211" />
+        <di:waypoint x="293" y="1211" />
+        <di:waypoint x="293" y="1306" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
