@@ -110,8 +110,8 @@ If the DIC FHIR repository is not configured, the process generates demo data fo
 Ask the fTTP for the needed values, certificates and key's.
 
 * `de.netzwerk_universitaetsmedizin.codex.fttp.serverBase`(http...)
-* `de.netzwerk_universitaetsmedizin.codex.fttp.trustStore` (PEM encoded file with one or more certificates)
-* `de.netzwerk_universitaetsmedizin.codex.fttp.certificate` (PEM encoded file with single certificate)
+* `de.netzwerk_universitaetsmedizin.codex.fttp.trustStore` (PEM encoded file with one or more ca certificates)
+* `de.netzwerk_universitaetsmedizin.codex.fttp.certificate` (PEM encoded file with single client certificate)
 * `de.netzwerk_universitaetsmedizin.codex.fttp.privateKey` (PEM encoded, not encrypted key file)
 * `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthUsername` (if second factor is not based on IP address)
 * `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthPassword` (if second factor is not based on IP address)
@@ -138,8 +138,8 @@ If the fTTP connection is not configured and the process finds a **Bloom Filter*
 **fTTP connection to resolve CODEX pseudonyms based on DIC pseudonyms:**
 
 * `de.netzwerk_universitaetsmedizin.codex.fttp.serverBase` (http...)
-* `de.netzwerk_universitaetsmedizin.codex.fttp.trustStore` (PEM encoded file with one or more certificates)
-* `de.netzwerk_universitaetsmedizin.codex.fttp.certificate` (PEM encoded file with single certificate)
+* `de.netzwerk_universitaetsmedizin.codex.fttp.trustStore` (PEM encoded file with one or more ca certificates)
+* `de.netzwerk_universitaetsmedizin.codex.fttp.certificate` (PEM encoded file with single client certificate)
 * `de.netzwerk_universitaetsmedizin.codex.fttp.privateKey` (PEM encoded, not encrypted key file)
 * `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthUsername` (if second factor is not based on IP address)
 * `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthPassword` (if second factor is not based on IP address)
