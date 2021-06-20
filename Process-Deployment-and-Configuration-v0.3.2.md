@@ -1,4 +1,4 @@
-The process can be deployed by dropping the process-plugin-jar into the the DSF BPE folder `/opt/bpe/app/process`. 
+The process can be deployed by dropping the [process-plugin-jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.3.2/codex-process-data-transfer-0.3.2.jar) into the the DSF BPE folder `/opt/bpe/app/process`. 
 
 A detailed description of the configuration parameters can also be found in the [release notes](https://github.com/num-codex/codex-processes-ap1/releases).
 
