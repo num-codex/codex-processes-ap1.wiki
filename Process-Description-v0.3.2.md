@@ -1,4 +1,3 @@
-# Process Description v0.3.2
 The Data Transfer Process in v0.3.2 is composed of 4 different subprocesses:
 
 ![NUM CODEX Data Transfer process](https://github.com/num-codex/codex-processes-ap1/wiki/resources/process.png)

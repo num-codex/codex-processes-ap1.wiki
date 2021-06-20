@@ -1,4 +1,3 @@
-# Deployment & Configuration v0.3.2
 The process can be deployed by dropping the process-plugin-jar into the the DSF BPE folder `/opt/bpe/app/process`.
 
 The processes **translate** and **receive** are not needed in DIC.
