@@ -1,6 +1,6 @@
 # NUM CODEX Data Transfer Process
 
-This repository contains the Data Transfer Process used in NUM CODEX to send data from a Data Integration Center (DIC), via the Gecco Transfer Hub (GTH), to the Central Research Repository (CRR). The infrastructure on which the process is based can be seen in the following figure. All organizations use the [Data Sharing Framework (DSF)](https://github.com/highmed/highmed-dsf) for deployment and execution of the process.
+This repository contains the Data Transfer Process used in NUM CODEX to send data from a Data Integration Center (DIC), via the Gecco Transfer Hub (GTH), to the Central Research Repository (CRR). The infrastructure and communincation messages on which the process is based can be seen in the following figure. All organizations use the [Data Sharing Framework (DSF)](https://github.com/highmed/highmed-dsf) for deployment and execution of the process.
 
 ![NUM CODEX Data Transfer Overview](https://github.com/num-codex/codex-processes-ap1/wiki/resources/infrastructure.png)
 
