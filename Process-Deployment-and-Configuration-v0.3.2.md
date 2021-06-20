@@ -3,7 +3,7 @@ The process can be deployed by dropping the [process-plugin-jar](https://github.
 ## DIC Configuration
 ### Prerequisite
 
-* The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin in the folder `/opt/bpe/app/plugin`.
+* The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the jar file into the folder `/opt/bpe/app/plugin`.
 
 ### Configuration
 
@@ -81,7 +81,7 @@ The following properties can be set in the file `/opt/bpe/app/conf/config.proper
 ## CRR Configuration
 ### Prerequisite
 
-* The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin in the folder `/opt/bpe/app/plugin`.
+* The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the jar file into the folder `/opt/bpe/app/plugin`.
 
 ### Configuration
 
