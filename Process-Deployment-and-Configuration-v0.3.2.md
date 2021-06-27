@@ -20,7 +20,7 @@ The following properties can be set in the file `/opt/bpe/app/conf/config.proper
 * `de.netzwerk_universitaetsmedizin.codex.fhir.password`: password if the server containing the FHIR GECCO data needs authentication using basic auth
 * `de.netzwerk_universitaetsmedizin.codex.fhir.bearerToken`: bearer token if the server containing the FHIR GECCO data needs token based authentication 
 
-If the DIC GECCO FHIR repository is not configured, the **send process** generates demo data for testing purposes. This test data contains for each provided **DIC pseudonym** 1 FHIR Patient ressource, 1 FHIR Condition ressource and 1 FHIR Observation ressource.
+If the DIC GECCO FHIR repository is not configured, the **send process** generates demo data for testing purposes. This test data contains for each provided **DIC pseudonym** 1 FHIR Patient ressource, 1 FHIR Condition resource and 1 FHIR Observation resource.
   
 **fTTP connection to resolve Bloom Filters:**
 
@@ -30,12 +30,12 @@ This configuration is only needed if Patient resources in the DIC GECCO FHIR rep
 * `de.netzwerk_universitaetsmedizin.codex.fttp.trustStore`: ask the fTTP for the truststore as PEM encoded file containing one or more ca certificates
 * `de.netzwerk_universitaetsmedizin.codex.fttp.certificate`: ask the fTTP for your organizations client certifacte as PEM encoded file
 * `de.netzwerk_universitaetsmedizin.codex.fttp.privateKey`: the key corresponding to your organizations client certificate as PEM encoded file
-* `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthUsername`: only needed if the second factor of your fTTP authenitcation method is not based on an IP address filter, should contain your organizations basic auth username
-* `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthPassword`: only needed if the second factor of your fTTP authenitcation method is not based on an IP address filter, should contain your organizations basic auth username
+* `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthUsername`: only needed if the second factor of your fTTP authentication method is not based on an IP address filter, should contain your organizations basic auth username
+* `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthPassword`: only needed if the second factor of your fTTP authentication method is not based on an IP address filter, should contain your organizations basic auth username
 * `de.netzwerk_universitaetsmedizin.codex.fttp.apiKey`: ask the fTTP for your API key
 * `de.netzwerk_universitaetsmedizin.codex.fttp.target` ask the fTTP for your organizations pseudonym source identifier (e.g. dic_heidelberg)
 
-If the fTTP connection is not configured and the process finds a **Bloom Filter** in a FHIR Patient ressource, a demo **DIC pseudonym** with the value `source2/original2` is generated and used.
+If the fTTP connection is not configured and the process finds a **Bloom Filter** in a FHIR Patient resource, a demo **DIC pseudonym** with the value `source2/original2` is generated and used.
 
 **Internet access via corporate proxy server:**
 
@@ -57,8 +57,8 @@ If the DSF BPE or the DSF FHIR server can only access the Internet via a corpora
 
 There exist two GECCO FHIR transaction Bundles with test data that can be used in the DIC GECCO FHIR repository for testing purposes:
 
-* A transaction Bundle containing demo data based on a FHIR Patient ressource with a **Bloom Filter** identifier can be found [here](https://github.com/num-codex/codex-processes-ap1/blob/main/codex-process-data-transfer/src/test/resources/fhir/Bundle/dic_fhir_store_demo_bf.json)
-* A transaction Bundle containing demo data based on a FHIR Patient ressource with a **DIC pseudonym** identifier can be found [here](https://github.com/num-codex/codex-processes-ap1/blob/main/codex-process-data-transfer/src/test/resources/fhir/Bundle/dic_fhir_store_demo_psn.json)
+* A transaction Bundle containing demo data based on a FHIR Patient resource with a **Bloom Filter** identifier can be found [here](https://github.com/num-codex/codex-processes-ap1/blob/main/codex-process-data-transfer/src/test/resources/fhir/Bundle/dic_fhir_store_demo_bf.json)
+* A transaction Bundle containing demo data based on a FHIR Patient resource with a **DIC pseudonym** identifier can be found [here](https://github.com/num-codex/codex-processes-ap1/blob/main/codex-process-data-transfer/src/test/resources/fhir/Bundle/dic_fhir_store_demo_psn.json)
 
 ## GTH Configuration
 
@@ -68,10 +68,10 @@ The following properties can be set in the file `/opt/bpe/app/conf/config.proper
 
 * `de.netzwerk_universitaetsmedizin.codex.fttp.serverBase`: the http address base of the fTTP
 * `de.netzwerk_universitaetsmedizin.codex.fttp.trustStore`: ask the fTTP for the truststore as PEM encoded file containing one or more ca certificates
-* `de.netzwerk_universitaetsmedizin.codex.fttp.certificate`: ask the fTTP for your organizations client certifacte as PEM encoded file
+* `de.netzwerk_universitaetsmedizin.codex.fttp.certificate`: ask the fTTP for your organizations client certificate as PEM encoded file
 * `de.netzwerk_universitaetsmedizin.codex.fttp.privateKey`: the key corresponding to your organizations client certificate as PEM encoded file
-* `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthUsername`: only needed if the second factor of your fTTP authenitcation method is not based on an IP address filter, should contain your organizations basic auth username
-* `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthPassword`: only needed if the second factor of your fTTP authenitcation method is not based on an IP address filter, should contain your organizations basic auth username
+* `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthUsername`: only needed if the second factor of your fTTP authentication method is not based on an IP address filter, should contain your organizations basic auth username
+* `de.netzwerk_universitaetsmedizin.codex.fttp.basicAuthPassword`: only needed if the second factor of your fTTP authentication method is not based on an IP address filter, should contain your organizations basic auth username
 * `de.netzwerk_universitaetsmedizin.codex.fttp.apiKey`: ask the fTTP for your API key
 
 **Process exclude config:**
@@ -107,5 +107,5 @@ Generate a key-pair using:
 
 **Process exclude config:**
 
-* `org.highmed.dsf.bpe.process.excluded=dataTrigger/0.3.2,dataSend/0.3.2,dataTranslate/0.3.2`: the processes **trigger**, **send** and **transalte** are not needed in the CRR
+* `org.highmed.dsf.bpe.process.excluded=dataTrigger/0.3.2,dataSend/0.3.2,dataTranslate/0.3.2`: the processes **trigger**, **send** and **translate** are not needed in the CRR
 
