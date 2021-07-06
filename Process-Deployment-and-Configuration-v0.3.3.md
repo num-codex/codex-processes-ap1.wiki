@@ -11,8 +11,8 @@ The following properties can be set in the file `/opt/bpe/app/conf/config.proper
 
 **CRR public-key:**
 
-* `de.netzwerk_universitaetsmedizin.codex.crr.publicKey`: the location of the CRR public-key, ask the CRR for it as 4096 Bit RSA PEM encoded file
-  
+* `de.netzwerk_universitaetsmedizin.codex.crr.publicKey`: the location of the [CRR public-key](https://keys.num-codex.de/crr_public-key-pre-prod.pem) as 4096 Bit RSA PEM encoded file
+
 **DIC GECCO FHIR repository:**
 
 * `de.netzwerk_universitaetsmedizin.codex.fhir.serverBase`: the http address base of the repository containing the FHIR GECCO data
