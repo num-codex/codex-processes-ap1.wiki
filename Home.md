@@ -7,3 +7,7 @@ This repository contains the Data Transfer Process used in NUM CODEX to send dat
 ## Process Version 0.3.2
 * [Process Description](Process-Description-v0.3.2)
 * [Process Deployment & Configuration](Process-Deployment-and-Configuration-v0.3.2)
+
+## Process Version 0.3.3
+* [Process Description](Process-Description-v0.3.3)
+* [Process Deployment & Configuration](Process-Deployment-and-Configuration-v0.3.3)
