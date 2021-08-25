@@ -105,7 +105,7 @@ Default: _optional parameter, not set by default_
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CRR_PUBLIC_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.crr.public.key  
-Description: TODO  
+Description: The location of the CRR public-key e.g. [crr_public-key-pre-prod.pem](https://keys.num-codex.de/crr_public-key-pre-prod.pem) as 4096 Bit RSA PEM encoded file, use docker secrets to configure.
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CRR_PRIVATE_KEY  
