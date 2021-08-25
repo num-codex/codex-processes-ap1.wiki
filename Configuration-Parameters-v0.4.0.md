@@ -107,12 +107,14 @@ Default: _optional parameter, not set by default_
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CRR_PUBLIC_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.crr.public.key  
-Description: The location of the CRR public-key e.g. [crr_public-key-pre-prod.pem](https://keys.num-codex.de/crr_public-key-pre-prod.pem) as 4096 Bit RSA PEM encoded file, use docker secrets to configure.
+Description: Location of the CRR public-key e.g. [crr_public-key-pre-prod.pem](https://keys.num-codex.de/crr_public-key-pre-prod.pem) as 4096 Bit RSA PEM encoded file.
+Recommendation: Use docker secret file to configure.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CRR_PRIVATE_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.crr.private.key  
-Description: TODO  
+Description: location of the CRR private-key as 4096 Bit RSA PEM encoded, not encrypted file.
+Recommendation: Use docker secret file to configure.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GTH_IDENTIFIER_VALUE  
