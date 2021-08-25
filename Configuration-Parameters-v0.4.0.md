@@ -25,7 +25,7 @@ Example: TODO
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_BASE_URL  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.base.url  
-Description: The base address of the FHIR repository containing GECCO data.
+Description: The base address of the FHIR repository containing GECCO data.  
 Example: `http://foo.bar/fhir`
 Default: _optional parameter, not set by default_  
 
