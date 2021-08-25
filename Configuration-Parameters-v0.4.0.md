@@ -134,11 +134,13 @@ Default: _optional parameter, not set by default_
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_CERTIFICATE  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.certificate  
 Description: Your organizations client certifacte as PEM encoded file.  
+Recommendation: Use docker secret file to configure.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.private.key  
-Description: TODO  
+Description: Private key corresponding to your organizations client certificate as PEM encoded file.  
+Recommendation: Use docker secret file to configure.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD  
@@ -168,12 +170,12 @@ Default value: `10000`
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_BASICAUTH_USERNAME  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.basicauth.username  
-Description: TODO  
+Description: If the second factor of your fTTP authentication method is not based on an IP address filter, your organizations basic auth username.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_BASICAUTH_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.basicauth.password  
-Description: TODO  
+Description: If the second factor of your fTTP authentication method is not based on an IP address filter, your organizations basic auth password.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_BASICAUTH_PASSWORD_FILE  
