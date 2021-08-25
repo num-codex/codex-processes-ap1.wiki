@@ -80,13 +80,13 @@ Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy.url
 Description: TODO  
 Default: _optional parameter, not set by default_  
 
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_USERNAME  
-Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.username  
+### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_USERNAME  
+Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy.username  
 Description: TODO  
 Default: _optional parameter, not set by default_  
 
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PASSWORD  
-Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.password  
+### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD  
+Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy_password  
 Description: TODO  
 Default: _optional parameter, not set by default_  
 
@@ -125,24 +125,15 @@ Property: de.netzwerk.universitaetsmedizin.codex.crr.identifier.value
 Description: TODO  
 Default value: `num-codex.de`  
 
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CONSENT_GRANTED_OIDS_MDAT_TRANSFER  
-Property: de.netzwerk.universitaetsmedizin.codex.consent.granted.oids.mdat.transfer  
-Description: TODO  
-Example: TODO  
-
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CONSENT_GRANTED_OIDS_IDAT_MERGE  
-Property: de.netzwerk.universitaetsmedizin.codex.consent.granted.oids.idat.merge  
-Description: TODO  
-Example: TODO  
-
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_TRUST_CERTIFICATES  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.trust.certificates  
-Description: TODO  
+Description: Truststore as PEM encoded file containing one or more ca certificates, e.g. file containing the `T-TeleSec GlobalRoot Class 2` certificate.  
+Recommendation: Use (or reuse) docker secret file to configure.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_CERTIFICATE  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.certificate  
-Description: TODO  
+Description: Your organizations client certifacte as PEM encoded file.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY  
@@ -192,12 +183,12 @@ Example: TODO
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_SERVER_BASE_URL  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.server.base.url  
-Description: TODO  
+Description: fTTP Server address base that corresponds to your authentication method provided by fTTP.
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_API_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.api.key  
-Description: TODO  
+Description: Your organizations API key provided by the fTTP.
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_STUDY  
@@ -207,7 +198,8 @@ Default value: `num`
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_TARGET  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.target  
-Description: TODO  
+Description: Your organizations pseudonym source identifier provided by the fTTP.
+Example: `dic_heidelberg`
 Default value: `codex`  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_CLIENT_HAPI_VERBOSE  
@@ -220,13 +212,13 @@ Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.url
 Description: TODO  
 Default: _optional parameter, not set by default_  
 
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_USERNAME  
-Property: de.netzwerk.universitaetsmedizin.codex.fttp.username  
+### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_USERNAME  
+Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.username  
 Description: TODO  
 Default: _optional parameter, not set by default_  
 
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PASSWORD  
-Property: de.netzwerk.universitaetsmedizin.codex.fttp.password  
+### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD  
+Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.password  
 Description: TODO  
 Default: _optional parameter, not set by default_  
 
