@@ -90,9 +90,9 @@ Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy_password
 Description: TODO  
 Default: _optional parameter, not set by default_  
 
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PASSWORD_FILE  
-Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.password  
-Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PASSWORD) via docker secret file.  
+### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD_FILE  
+Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy.password  
+Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD) via docker secret file.  
 Example: TODO  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_USE_CHAINED_PARAMETER_NOT_LOGICAL_REFERENCE  
@@ -224,9 +224,9 @@ Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.password
 Description: TODO  
 Default: _optional parameter, not set by default_  
 
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PASSWORD_FILE  
-Property: de.netzwerk.universitaetsmedizin.codex.fttp.password  
-Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PASSWORD) via docker secret file.  
+### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD_FILE  
+Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.password  
+Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD) via docker secret file.  
 Example: TODO  
 
 ### ORG_HIGHMED_DSF_BPE_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE  
