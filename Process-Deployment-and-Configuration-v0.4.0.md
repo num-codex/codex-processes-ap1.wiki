@@ -76,8 +76,8 @@ To access the GTH DSF FHIR server, the local GECCO FHIR server or the fTTP serve
 
 **Process exclude config:**
 
-* [ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED](https://github.com/highmed/highmed-dsf/wiki/DSF-0.5.0-Configuration-Parameters#ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED): `dataTranslate/0.4.0,dataReceive/0.4.0`  
-    The processes **translate** and **receive** are not needed in the DIC
+* [ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED](https://github.com/highmed/highmed-dsf/wiki/DSF-0.5.0-Configuration-Parameters#ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED): `wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.4.0,wwwnetzwerk-universitaetsmedizinde_dataReceive/0.4.0`  
+    The processes **translate** and **receive** are not needed at data integration centers (DIC).
 
 **Test Data**
 
@@ -129,5 +129,5 @@ Generate a key-pair using:
 
 **Process exclude config:**
 
-* [ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED](https://github.com/highmed/highmed-dsf/wiki/DSF-0.5.0-Configuration-Parameters#ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED): `dataTrigger/0.3.4,dataSend/0.3.4,dataTranslate/0.3.4`  
-    The processes **trigger**, **send** and **translate** are not needed in the CRR.
+* [ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED](https://github.com/highmed/highmed-dsf/wiki/DSF-0.5.0-Configuration-Parameters#ORG_HIGHMED_DSF_BPE_PROCESS_EXCLUDED): `wwwnetzwerk-universitaetsmedizinde_dataTrigger/0.3.4,wwwnetzwerk-universitaetsmedizinde_dataSend/0.3.4,wwwnetzwerk-universitaetsmedizinde_dataTranslate/0.3.4`  
+    The processes **trigger**, **send** and **translate** are not needed at the central research repository (CRR).
