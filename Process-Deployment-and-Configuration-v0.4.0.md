@@ -1,6 +1,6 @@
 The process can be deployed by dropping the [process-plugin-jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.4.0/codex-process-data-transfer-0.4.0.jar) into the the DSF BPE folder `/opt/bpe/process`. The release notes of the process version 0.4.0 can be found [here](https://github.com/num-codex/codex-processes-ap1/releases/tag/v0.4.0).
 
-## DIC Configuration
+## Data Integration Center (DIC) Configuration
 ### Prerequisite
 
 * The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the jar file into the folder `/opt/bpe/plugin`.  
@@ -86,9 +86,7 @@ There exist two GECCO FHIR transaction Bundles with test data that can be used i
 * A transaction Bundle containing demo data based on a FHIR Patient resource with a **Bloom Filter** identifier can be found [here](https://github.com/num-codex/codex-processes-ap1/blob/main/codex-process-data-transfer/src/test/resources/fhir/Bundle/dic_fhir_store_demo_bf.json)
 * A transaction Bundle containing demo data based on a FHIR Patient resource with a **DIC pseudonym** identifier can be found [here](https://github.com/num-codex/codex-processes-ap1/blob/main/codex-process-data-transfer/src/test/resources/fhir/Bundle/dic_fhir_store_demo_psn.json)
 
-
-
-## CRR Configuration
+## Central Research Repository (CRR) Configuration
 ### Prerequisite
 
 * The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the jar file into the folder `/opt/bpe/app/plugin`.  
