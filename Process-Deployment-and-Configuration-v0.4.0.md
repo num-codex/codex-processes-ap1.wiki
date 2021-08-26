@@ -3,7 +3,13 @@ The process can be deployed by dropping the [process-plugin-jar](https://github.
 ## DIC Configuration
 ### Prerequisite
 
-* The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the jar file into the folder `/opt/bpe/plugin`.
+* The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the jar file into the folder `/opt/bpe/plugin`.  
+    Make sure the file is readable by the bpe user or group: `chmod 440 hapi-fhir-client-5.1.0.jar`, `chown root:bpe hapi-fhir-client-5.1.0.jar`
+
+### Download Process Plugin
+* Add the [codex-process-data-transfer-0.4.0.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.4.0/codex-process-data-transfer-0.4.0.jar) to the folder `/opt/bpe/process`.  
+    Make sure the file is readable by the bpe user or group: `chmod 440 codex-process-data-transfer-0.4.0.jar`, `chown root:bpe codex-process-data-transfer-0.4.0.jar`
+
 
 ### Configuration
 
@@ -78,7 +84,12 @@ There exist two GECCO FHIR transaction Bundles with test data that can be used i
 ## CRR Configuration
 ### Prerequisite
 
-* The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the jar file into the folder `/opt/bpe/app/plugin`.
+* The [hapi-fhir-client-5.1.0.jar](https://repo1.maven.org/maven2/ca/uhn/hapi/fhir/hapi-fhir-client/5.1.0/hapi-fhir-client-5.1.0.jar) has to be installed as a regular DSF BPE plugin by dropping the jar file into the folder `/opt/bpe/app/plugin`.  
+    Make sure the file is readable by the bpe: `chmod 440 hapi-fhir-client-5.1.0.jar`, `chown root:bpe hapi-fhir-client-5.1.0.jar
+
+### Download Process Plugin
+* Add the [codex-process-data-transfer-0.4.0.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.4.0/codex-process-data-transfer-0.4.0.jar) to the folder `/opt/bpe/process`.  
+    Make sure the file is readable by the bpe user or group: `chmod 440 codex-process-data-transfer-0.4.0.jar`, `chown root:bpe codex-process-data-transfer-0.4.0.jar`
 
 ### Configuration
 
