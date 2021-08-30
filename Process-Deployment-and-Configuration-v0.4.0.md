@@ -15,7 +15,7 @@ The process can be deployed by dropping the [process-plugin-jar](https://github.
     Make sure the file is readable by the bpe user or group, for example by executing:  
     ```
     sudo chmod 440 codex-process-data-transfer-0.4.0.jar
-    sudo chown codex-process-data-transfer-0.4.0.jar
+    sudo chown root:bpe codex-process-data-transfer-0.4.0.jar
     ```
 
 ### Configuration
