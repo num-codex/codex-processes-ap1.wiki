@@ -45,7 +45,7 @@ Default: _optional parameter, not set by default_
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_BASICAUTH_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.basicauth.password  
 Description: Basic authentication password, set if the server containing the FHIR GECCO data requests authentication using basic auth.  
-Recommendation: Use docker secret file to configure the password via [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_BASICAUTH_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_BASICAUTH_PASSWORD_FILE).  
+Recommendation: Use docker secret file to configure, using [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_BASICAUTH_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_BASICAUTH_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_BASICAUTH_PASSWORD_FILE  
@@ -92,18 +92,21 @@ Default: _optional parameter, not set by default_
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_USERNAME  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy.username  
-Description: `proxy_username`  
+Description: TODO  
+Example: `proxy_username`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy_password  
-Description: `proxy_password`  
+Description: TODO
+Recommendation: Use docker secret file to configure, using [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD_FILE  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy.password  
 Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD) via docker secret file.  
-Example: TODO  
+Example: `/run/secrets/gecco_server_proxy.password`  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_USE_CHAINED_PARAMETER_NOT_LOGICAL_REFERENCE  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.use.chained.parameter.not.logical.reference  
@@ -153,6 +156,7 @@ Default: _optional parameter, not set by default_
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.private.key.password  
 Description: Password to decrypt the [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY).  
+Recommendation: Use docker secret file to configure, using [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD_FILE  
@@ -184,6 +188,7 @@ Default: _optional parameter, not set by default_
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_BASICAUTH_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.basicauth.password  
 Description: If the second factor of your fTTP authentication method is not based on an IP address filter, your organizations basic auth password.  
+Recommendation: Use docker secret file to configure, using [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_BASICAUTH_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_BASICAUTH_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_BASICAUTH_PASSWORD_FILE  
@@ -220,24 +225,23 @@ Default value: `false`
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_URL  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.url  
 Description: TODO  
+Example: `http://local.proxy.de:8080`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_USERNAME  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.username  
 Description: TODO  
+Example: `proxy_username`
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.password  
 Description: TODO  
+Recommendation: Use docker secret file to configure, using [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD_FILE  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.password  
 Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD) via docker secret file.  
-Example: TODO  
-
-### ORG_HIGHMED_DSF_BPE_FHIR_SERVER_ORGANIZATION_IDENTIFIER_VALUE  
-Property: org.highmed.dsf.bpe.fhir.server.organization.identifier.value  
-Description: TODO  
-Example: TODO  
+Example: `/run/secrets/fttp_server_proxy.password`  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
