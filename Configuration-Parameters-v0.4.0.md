@@ -192,7 +192,7 @@ Default: _optional parameter, not set by default_
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_API_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.api.key  
-Description: Your organizations API key provided by the fTTP.
+Description: Your organizations API key provided by the fTTP. The fTTP API key can currently not be defined via docker secret file and needs to be defined directly via the environment variable.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_STUDY  
