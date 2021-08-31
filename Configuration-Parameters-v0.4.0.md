@@ -98,7 +98,7 @@ Default: _optional parameter, not set by default_
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy_password  
-Description: TODO
+Description: TODO  
 Recommendation: Use docker secret file to configure, using [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
