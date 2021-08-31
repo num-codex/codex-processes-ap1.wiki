@@ -243,5 +243,5 @@ Default: _optional parameter, not set by default_
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD_FILE  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.proxy.password  
 Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PROXY_PASSWORD) via docker secret file.  
-Example: `/run/secrets/fttp_server_proxy.password`  
+Example: `/run/secrets/fttp_proxy.password`  
 **Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
