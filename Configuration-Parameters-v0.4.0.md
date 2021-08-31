@@ -107,13 +107,13 @@ Default: _optional parameter, not set by default_
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CRR_PUBLIC_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.crr.public.key  
-Description: Location of the CRR public-key e.g. [crr_public-key-pre-prod.pem](https://keys.num-codex.de/crr_public-key-pre-prod.pem) as 4096 Bit RSA PEM encoded file.
+Description: Location of the CRR public-key e.g. [crr_public-key-pre-prod.pem](https://keys.num-codex.de/crr_public-key-pre-prod.pem) as 4096 Bit RSA PEM encoded file.  
 Recommendation: Use docker secret file to configure.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CRR_PRIVATE_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.crr.private.key  
-Description: location of the CRR private-key as 4096 Bit RSA PEM encoded, not encrypted file.
+Description: location of the CRR private-key as 4096 Bit RSA PEM encoded, not encrypted file.  
 Recommendation: Use docker secret file to configure.  
 Default: _optional parameter, not set by default_  
 
@@ -187,7 +187,7 @@ Example: TODO
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_SERVER_BASE_URL  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.server.base.url  
-Description: fTTP Server address base that corresponds to your authentication method provided by fTTP.
+Description: fTTP Server address base that corresponds to your authentication method provided by fTTP.  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_API_KEY  
@@ -202,8 +202,8 @@ Default value: `num`
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_TARGET  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.target  
-Description: Your organizations pseudonym source identifier provided by the fTTP.
-Example: `dic_heidelberg`
+Description: Your organizations pseudonym source identifier provided by the fTTP.  
+Example: `dic_heidelberg`  
 Default value: `codex`  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_CLIENT_HAPI_VERBOSE  
@@ -235,4 +235,3 @@ Example: TODO
 Property: org.highmed.dsf.bpe.fhir.server.organization.identifier.value  
 Description: TODO  
 Example: TODO  
-
