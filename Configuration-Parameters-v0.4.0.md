@@ -1,27 +1,35 @@
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_TRUST_CERTIFICATES  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.trust.certificates  
-Description: TODO  
+Description: PEM encoded file with one or more trusted root certificate to validate the GECCO FHIR servers server-certificate when connecting via https.  
+Recommendation: Use docker secret file to configure.  
+Example: `/run/secrets/hospital_ca.pem`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_CERTIFICATE  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.certificate  
-Description: TODO  
+Description: PEM encoded file with client-certificate, if GECCO FHIR server requires mutual TLS authentication.  
+Recommendation: Use docker secret file to configure.  
+Example: `/run/secrets/gecco_server_client_certificate.pem`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.private.key  
-Description: TODO  
+Description: Private key corresponding to the GECCO FHIR server client-certificate as PEM encoded file. Use [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD) or [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD_FILE) if private key is encrypted.  
+Recommendation: Use docker secret file to configure.  
+Example: `/run/secrets/gecco_server_private_key.pem`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.private.key.password  
-Description: TODO  
+Description: Password to decrypt the GECCO FHIR server client-certificate encrypted private key.  
+Recommendation: Use docker secret file to configure, using [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD_FILE).  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD_FILE  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.private.key.password  
 Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PRIVATE_KEY_PASSWORD) via docker secret file.  
-Example: TODO  
+Example: `/run/secrets/gecco_server_private_key.pem.password`  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_BASE_URL  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.base.url  
@@ -78,16 +86,17 @@ Default value: `false`
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_URL  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy.url  
 Description: TODO  
+Example: `http://local.proxy.de:8080`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_USERNAME  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy.username  
-Description: TODO  
+Description: `proxy_username`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.gecco.server.proxy_password  
-Description: TODO  
+Description: `proxy_password`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_SERVER_PROXY_PASSWORD_FILE  
@@ -109,51 +118,47 @@ Default: _optional parameter, not set by default_
 Property: de.netzwerk.universitaetsmedizin.codex.crr.public.key  
 Description: Location of the CRR public-key e.g. [crr_public-key-pre-prod.pem](https://keys.num-codex.de/crr_public-key-pre-prod.pem) as 4096 Bit RSA PEM encoded file.  
 Recommendation: Use docker secret file to configure.  
+Example: `/run/secrets/crr_public-key-pre-prod.pem`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CRR_PRIVATE_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.crr.private.key  
 Description: location of the CRR private-key as 4096 Bit RSA PEM encoded, not encrypted file.  
 Recommendation: Use docker secret file to configure.  
+Example: `/run/secrets/crr_private-key-pre-prod.pem`  
 Default: _optional parameter, not set by default_  
-
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GTH_IDENTIFIER_VALUE  
-Property: de.netzwerk.universitaetsmedizin.codex.gth.identifier.value  
-Description: TODO  
-Default value: `hs-heilbronn.de`  
-
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_CRR_IDENTIFIER_VALUE  
-Property: de.netzwerk.universitaetsmedizin.codex.crr.identifier.value  
-Description: TODO  
-Default value: `num-codex.de`  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_TRUST_CERTIFICATES  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.trust.certificates  
-Description: Truststore as PEM encoded file containing one or more ca certificates, e.g. file containing the `T-TeleSec GlobalRoot Class 2` certificate.  
+Description: PEM encoded file with one or more trusted root certificate to validate the fTTP servers server-certificate, e.g. file containing the `T-TeleSec GlobalRoot Class 2` certificate.  
 Recommendation: Use (or reuse) docker secret file to configure.  
+Example: `/run/secrets/ssl_root_ca_certificate_file.pem`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_CERTIFICATE  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.certificate  
-Description: Your organizations client certifacte as PEM encoded file.  
+Description: PEM encoded file with client-certificate used to authenticate against the fTTP.  
 Recommendation: Use docker secret file to configure.  
+Example: `/run/secrets/fttp_client_certificate.pem`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.private.key  
-Description: Private key corresponding to your organizations client certificate as PEM encoded file.  
+Description: Private key corresponding to the client-certificate used to authenticate against the fTTP as PEM encoded file. Use [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD) or [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD_FILE](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD_FILE) if private key is encrypted.  
 Recommendation: Use docker secret file to configure.  
+Example: `/run/secrets/fttp_client_certificate_private_key.pem`  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.private.key.password  
-Description: TODO  
+Description: Password to decrypt the [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY).  
 Default: _optional parameter, not set by default_  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD_FILE  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.private.key.password  
 Description: Alternative for setting [DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD](#DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_PRIVATE_KEY_PASSWORD) via docker secret file.  
-Example: TODO  
+Example: `/run/secrets/fttp_client_certificate_private_key.pem.password`  
+**Caution!** Editors like nano will add a `LF` (hex `0A`) character at the end of the last line. Make sure that the password file does not end with the `LF` character. For example by starting nano with `nano -L file.password`. If you want to check that the file does not end with an `LF` (hex `0A`) character, use `xxd file.password` to look at a hexdump.  
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_TIMEOUT_CONNECT  
 Property: de.netzwerk.universitaetsmedizin.codex.fttp.timeout.connect  
