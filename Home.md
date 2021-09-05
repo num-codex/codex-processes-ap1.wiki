@@ -4,6 +4,11 @@ This repository contains the Data Transfer Process used in NUM CODEX to send dat
 
 ![NUM CODEX Data Transfer Overview](https://github.com/num-codex/codex-processes-ap1/wiki/resources/infrastructure.png)
 
+## Process Version 0.4.1
+* [Process Description](Process-Description-v0.4.1)
+* [Process Deployment & Configuration](Process-Deployment-and-Configuration-v0.4.1)
+* [Configuration Parameters](Configuration-Parameters-v0.4.1)
+
 ## Process Version 0.4.0
 * [Process Description](Process-Description-v0.4.0)
 * [Process Deployment & Configuration](Process-Deployment-and-Configuration-v0.4.0)
