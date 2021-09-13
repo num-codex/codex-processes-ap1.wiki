@@ -9,14 +9,14 @@ The **trigger process** can be used by a DIC to automatically trigger the data t
 * Starts the **send process**, for each (new) patient with new data
 
 ### Start Trigger Process
-To start the **trigger process**, send [this](https://github.com/num-codex/codex-processes-ap1/blob/v0.4.1/codex-process-data-transfer/src/test/resources/fhir/Task/TaskStartDataTrigger.xml) FHIR Task resource to the DIC DSF FHIR Endpoint:
+To start the **trigger process**, send [this FHIR Task resource](https://github.com/num-codex/codex-processes-ap1/blob/v0.4.1/codex-process-data-transfer/src/test/resources/fhir/Task/TaskStartDataTrigger.xml) to the DIC DSF FHIR Endpoint:
 
 * Replace the organizations identifier.value `Test_DIC` for requestor and recipient with the identifier.value of your own DIC
 * Set a UUID in the in input value **business-key**
 * Use the optional input value **export-from** to set a date specifying what data is defined as 'new'; if this input value is not defined, every FHIR resource is regarded as new and triggers the send process
 
 ### Stop Trigger Process
-To stop the **trigger process**, send [this](https://github.com/num-codex/codex-processes-ap1/blob/v0.4.1/codex-process-data-transfer/src/test/resources/fhir/Task/TaskStopDataTrigger.xml) FHIR Task resource to the DIC DSF FHIR Endpoint:
+To stop the **trigger process**, send [this FHIR Task resource](https://github.com/num-codex/codex-processes-ap1/blob/v0.4.1/codex-process-data-transfer/src/test/resources/fhir/Task/TaskStopDataTrigger.xml) to the DIC DSF FHIR Endpoint:
 
 * Replace the organizations identifier.value `Test_DIC` for requestor and recipient with the identifier.value of your own DIC
 * Use the same UUID for the input value **business-key** as used in the FHIR Task resource to start the **trigger process**
@@ -31,7 +31,7 @@ The **send process** is used at a DIC to prepare and initiate data sending of a 
 * Provide the transfer bundle for the GTH
 
 ### Start Send Process with DIC Pseudonym
-To start the **send process** for a specific **DIC pseudonym**, send [this](https://github.com/num-codex/codex-processes-ap1/blob/v0.4.1/codex-process-data-transfer/src/test/resources/fhir/Task/TaskStartDataSendWithIdentifierReference.xml) FHIR Task resource to the DIC DSF FHIR Endpoint:
+To start the **send process** for a specific **DIC pseudonym**, send [this FHIR Task resource](https://github.com/num-codex/codex-processes-ap1/blob/v0.4.1/codex-process-data-transfer/src/test/resources/fhir/Task/TaskStartDataSendWithIdentifierReference.xml) to the DIC DSF FHIR Endpoint:
 
 * Replace the organizations identifier.value `Test_DIC` for requestor and recipient with the identifier.value of your own DIC
 * Set a logical reference in the input value **patient**
@@ -41,7 +41,7 @@ To start the **send process** for a specific **DIC pseudonym**, send [this](http
 * Use the optional input value **export-from** to set a date specifying the date of the last execution of the **data send** process, if this input value is not set, all data until **export-to** is regarded as new
 
 ### Start Send Process with Patient Reference
-To start the **send process** for a specific FHIR patient resource containing either a **DIC pseudonym** or a **Bloom Filter**, send [this](https://github.com/num-codex/codex-processes-ap1/blob/v0.4.1/codex-process-data-transfer/src/test/resources/fhir/Task/TaskStartDataSendWithAbsoluteReference.xml) FHIR Task resource to the DIC DSF FHIR Endpoint:
+To start the **send process** for a specific FHIR patient resource containing either a **DIC pseudonym** or a **Bloom Filter**, send [this FHIR Task resource](https://github.com/num-codex/codex-processes-ap1/blob/v0.4.1/codex-process-data-transfer/src/test/resources/fhir/Task/TaskStartDataSendWithAbsoluteReference.xml) to the DIC DSF FHIR Endpoint:
 
 * Replace the organizations identifier.value `Test_DIC` for requestor and recipient with the identifier.value of your own DIC
 * Set an absolute literal reference in the input value **patient**
