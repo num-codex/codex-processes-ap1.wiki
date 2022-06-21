@@ -1,4 +1,10 @@
-ToDo
+# Stand Alone Validation
+
+1. Unzip [codex-process-data-transfer-validator-0.5.0.zip (79MB)](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.5.0/codex-process-data-transfer-validator-0.5.0.zip)
+1. Edit application.properties with location of DFN client certificate and private-key  
+    Default: `client_certificate.pem` and `client_private-key.pem` in execution folder
+1. Edit appplication.properties with private key password if private key is encrypted
+1. Execute validation tool, provide filenames to single FHIR resources or bundles as `.json` or `.xml` files as parameters (1 or more, space separated)
 
 Unix (one line):
 ```
