@@ -1,0 +1,81 @@
+ToDo Description of elements within XML that need to be modified
+ToDo Example `curl` command to post Task resource to local DSF FHIR Server.
+
+```
+<Task xmlns="http://hl7.org/fhir">
+   <meta>
+      <profile value="http://www.netzwerk-universitaetsmedizin.de/fhir/StructureDefinition/task-start-data-send|0.5.0"/>
+   </meta>
+   <instantiatesUri value="http://www.netzwerk-universitaetsmedizin.de/bpe/Process/dataSend/0.5.0"/>
+   <status value="requested"/>
+   <intent value="order"/>
+   <authoredOn value="2022-01-01T12:00:00+01:00"/>
+   <requester>
+      <type value="Organization"/>
+      <identifier>
+         <system value="http://highmed.org/sid/organization-identifier"/>
+         <value value="Test_DIC"/>
+      </identifier>
+   </requester>
+   <restriction>
+      <recipient>
+         <type value="Organization"/>
+         <identifier>
+            <system value="http://highmed.org/sid/organization-identifier"/>
+            <value value="Test_DIC"/>
+         </identifier>
+      </recipient>
+   </restriction>
+   <input>
+      <type>
+         <coding>
+            <system value="http://highmed.org/fhir/CodeSystem/bpmn-message"/>
+            <code value="message-name"/>
+         </coding>
+      </type>
+      <valueString value="startDataSend"/>
+   </input>
+   <!-- parameter defined the patient, for whom data should be transferred,
+		specified using the dic-pseudonym NamingSystem in the form source/original 
+		(source = fttp domain, original = DIC pseudonym) -->
+   <input>
+      <type>
+         <coding>
+            <system value="http://www.netzwerk-universitaetsmedizin.de/fhir/CodeSystem/data-transfer"/>
+            <code value="patient"/>
+         </coding>
+      </type>
+      <valueReference>
+         <type value="Patient"></type>
+         <identifier>
+            <system value="http://www.netzwerk-universitaetsmedizin.de/sid/dic-pseudonym"/>
+            <value value="source/original"/>
+         </identifier>
+      </valueReference>
+   </input>
+   <!-- parameter specifying GECCO resources should be send stopping at the 
+		defined date, resources that have been modified after the specified date 
+		will not be transmitted, typically this will be the current date time -->
+   <input>
+      <type>
+         <coding>
+            <system value="http://www.netzwerk-universitaetsmedizin.de/fhir/CodeSystem/data-transfer"/>
+            <code value="export-to"/>
+         </coding>
+      </type>
+      <valueInstant value="2022-01-01T12:00:00+01:00"/>
+   </input>
+   <!-- optional parameter specifying GECCO resources should be send starting 
+		at the defined date, resources older than the specified date will not be 
+		transported -->
+   <!-- <input>
+      <type>
+         <coding>
+            <system value="http://www.netzwerk-universitaetsmedizin.de/fhir/CodeSystem/data-transfer"/>
+            <code value="export-from"/>
+         </coding>
+      </type>
+      <valueDateTime value="2020-01-01T00:00:00+01:00"/>
+   </input> -->
+</Task>
+```
