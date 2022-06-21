@@ -24,10 +24,10 @@ Deploying this process plugin to the DSF involves copy the process jar-file and 
 
 ## Data Integration Center (DIC)
 ### Configuration
-For a list of all configurable environment variables see [Configuration Parameters](Configuration-Parameters-v0.5.0). Relevant parameters are tagged with `Processes: wwwnetzwerk-universitaetsmedizinde_dataSend`.
+For a list of all configurable environment variables see [Configuration Parameters](Configuration-Parameters-v0.5.0). Relevant parameters are tagged with `Processes: wwwnetzwerk-universitaetsmedizinde_dataSend`.  
 ToDo description of typical and required config options 
 
 ## Central Research Repository (CRR)
 ### Configuration
-For a list of all configurable environment variables see [Configuration Parameters](Configuration-Parameters-v0.5.0). Relevant parameters are tagged with `Processes: wwwnetzwerk-universitaetsmedizinde_dataReceive`.
+For a list of all configurable environment variables see [Configuration Parameters](Configuration-Parameters-v0.5.0). Relevant parameters are tagged with `Processes: wwwnetzwerk-universitaetsmedizinde_dataReceive`.  
 ToDo description of typical and required config options
