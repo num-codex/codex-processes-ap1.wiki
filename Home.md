@@ -9,6 +9,7 @@ This repository contains the Data Transfer Process used in NUM CODEX to send dat
 * [Process Deployment & Configuration](Process-Deployment-and-Configuration-v0.5.0)
 * [Configuration Parameters](Configuration-Parameters-v0.5.0)
 * [Stand Alone Validation](Stand-Alone-Validation-v0.5.0)
+* [Data Transfer Process Start](Data-Transfer-Process-Start-v0.5.0) <- how to start a data transfer
 
 ## Old Versions
 * [Archive](archive)
