@@ -1,5 +1,7 @@
 # Stand Alone Validation
 
+ToDo additional config options, description of behavior and result format.
+
 1. Unzip [codex-process-data-transfer-validator-0.5.0.zip (79MB)](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.5.0/codex-process-data-transfer-validator-0.5.0.zip)
 1. Edit application.properties with location of DFN client certificate and private-key  
     Default: `client_certificate.pem` and `client_private-key.pem` in execution folder
@@ -17,3 +19,5 @@ Windows (one line):
 java -cp lib/*;codex-process-data-transfer-0.5.0.jar 
   de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.validation.ValidationMain <file ...>
 ```
+
+The validation tool logs to `System.err` and writes validation results to `System.out`.
