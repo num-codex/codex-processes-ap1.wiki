@@ -126,8 +126,8 @@
 - **Property:** de.netzwerk.universitaetsmedizin.codex.fttp.server.base.url
 - **Required:** No
 - **Processes:** wwwnetzwerk-universitaetsmedizinde_dataSend, wwwnetzwerk-universitaetsmedizinde_dataTranslate
-- **Description:** TODO
-- **Recommendation:** Specify if you are using the send process to request pseudonyms from the fTTP
+- **Description:** The base URL of the fTTP server
+- **Recommendation:** Specify if you are using the send process to request pseudonyms from the fTTP. Caution: The fTTP client is unable to follow redirects, specify the final url if the server redirects requests
 
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_FTTP_STUDY
