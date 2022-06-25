@@ -4,12 +4,12 @@ This repository contains the Data Transfer Process used in NUM CODEX to send dat
 
 ![NUM CODEX Data Transfer Overview](https://github.com/num-codex/codex-processes-ap1/wiki/resources/infrastructure.png)
 
-## Version 0.5.0
-* [Description](Process-Description-v0.5.0)
-* [Deployment & Configuration](Process-Deployment-and-Configuration-v0.5.0)
-* [Configuration Parameters](Configuration-Parameters-v0.5.0)
-* [Stand Alone Validation](Stand-Alone-Validation-v0.5.0)
-* [Data Transfer Process Start](Data-Transfer-Process-Start-v0.5.0) <- how to start a data transfer
+## Version 0.5.1
+* [Description](Process-Description-v0.5.1)
+* [Deployment & Configuration](Process-Deployment-and-Configuration-v0.5.1)
+* [Configuration Parameters](Configuration-Parameters-v0.5.1)
+* [Stand Alone Validation](Stand-Alone-Validation-v0.5.1)
+* [Data Transfer Process Start](Data-Transfer-Process-Start-v0.5.1) <- how to start a data transfer
 
 ## Old Versions
 * [Archive](archive)
