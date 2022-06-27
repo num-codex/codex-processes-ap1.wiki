@@ -14,7 +14,7 @@ Deploying this process plugin to the DSF involves copy the process jar-file and 
 ### Download Process Plugin
 * Add the [codex-process-data-transfer-0.5.1.jar](https://github.com/num-codex/codex-processes-ap1/releases/download/v0.5.1/codex-process-data-transfer-0.5.1.jar) to the folder `/opt/bpe/process`.  
     ```
-    wget https://github.com/num-codex/codex-processes-ap1/releases/download/v0.5.0/codex-process-data-transfer-0.5.1.jar
+    wget https://github.com/num-codex/codex-processes-ap1/releases/download/v0.5.1/codex-process-data-transfer-0.5.1.jar
     ```
     Make sure the file is readable by the bpe user or group, for example by executing:  
     ```
