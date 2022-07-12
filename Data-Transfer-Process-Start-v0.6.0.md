@@ -16,6 +16,7 @@ curl -H "Accept: application/fhir+xml" -H "Content-Type: application/fhir+xml" -
 --data @start-send.xml \
 https://your-fhir-server-dns.de/fhir/Task
 ```
+*Notice: On Windows you need to remove the `\` multi-line command seperators.*
 
 ## Task Resources
 
