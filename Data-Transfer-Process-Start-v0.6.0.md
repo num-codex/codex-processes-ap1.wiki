@@ -1,6 +1,6 @@
 ## Instructions
 
-In order to start the `DataSend` process, you could use the Task resources from below. Beforehand, adapt them by making some changes:
+In order to start the `data-send` process, you could use the Task resources from below. Beforehand, adapt them by making some changes:
 - Replace the placeholder `<REPLACE-WITH-YOUR-ORGANIZATION-IDENTIFIER>` with your dic-identifier
 - Replace the placeholder `<REPLACE-WITH-CURRENT-DATE-AND-TIME>` with the current date and time in the form `yyyy-MM-dd'T'HH:mm:ssX`, e.g. `2022-07-12T12:00:00+01:00`
 - Replace the placeholder `<REPLACE-WITH-DATE-AND-TIME>` with a date and time in the form `yyyy-MM-dd'T'HH:mm:ssX` based on the description of the input parameter
