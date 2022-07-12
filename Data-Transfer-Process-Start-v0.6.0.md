@@ -18,6 +18,8 @@ https://your-fhir-server-dns.de/fhir/Task
 ```
 *Notice: On Windows you need to remove the `\` multi-line command seperators.*
 
+To run the `data-send` process in `dry-run` mode, to abort after validation and before sending any actual data to the GECCO Transfer Hub (GTH), uncomment the appropriate `input` parameter from the xml.
+
 ## Task Resources
 
 When the pseudonym is already part of the patient resource in the local GECCO FHIR server, start with a logical reference to the patient resource using the pseudonym.
