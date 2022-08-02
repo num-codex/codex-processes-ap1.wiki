@@ -472,7 +472,7 @@
 - **Required:** No
 - **Processes:** wwwnetzwerk-universitaetsmedizinde_dataSend
 - **Description:** Base The base address of the FHIR repository containing GECCO data.URL of the FHIR implementation guide package server to download validation packages from
-- **Default:** `https`
+- **Default:** `https://packages.simplifier.net`
 
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_CODEX_GECCO_VALIDATION_STRUCTUREDEFINITION_CACHEFOLDER
