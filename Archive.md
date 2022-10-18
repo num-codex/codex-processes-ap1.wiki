@@ -1,3 +1,10 @@
+## Version 0.6.0 | DSF 0.7.0
+* [Description](Process-Description-v0.6.0)
+* [Deployment & Configuration](Process-Deployment-and-Configuration-v0.6.0)
+* [Configuration Parameters](Configuration-Parameters-v0.6.0)
+* [Stand Alone Validation](Stand-Alone-Validation-v0.6.0)
+* [How to Start a Data Transfer](Data-Transfer-Process-Start-v0.6.0)
+
 ## Version 0.5.1
 * [Description](Process-Description-v0.5.1)
 * [Deployment & Configuration](Process-Deployment-and-Configuration-v0.5.1)
