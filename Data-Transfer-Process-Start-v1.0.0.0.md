@@ -1,4 +1,4 @@
-## Instructions
+### Data-Send Process
 
 To start the `data-send` process go to `https://<your-dsf-fhir-server>/fhir/Task?_sort=_profile&status=draft` and use one of the `draft` Task resources for the `www.netzwerk-universitaetsmedizin.de | dataSend | 1.0` process.
 
