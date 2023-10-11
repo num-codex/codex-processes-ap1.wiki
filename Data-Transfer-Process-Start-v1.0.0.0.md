@@ -1,4 +1,4 @@
-### Data-Send Process
+## Data-Send Process
 
 To start the `data-send` process go to `https://<your-dsf-fhir-server>/fhir/Task?_sort=_profile&status=draft` and use one of the `draft` Task resources for the `www.netzwerk-universitaetsmedizin.de | dataSend | 1.0` process.
 
@@ -14,5 +14,5 @@ When the pseudonym is already part of the patient resource in the local data FHI
 
 When requesting pseudonyms from the fTTP using the data transfer process. Start with an absolute reference to the patient resource in the local data FHIR server.
 
-### Trigger Process
+## Trigger Process
 To start or stop the `data-trigger` process go to `https://<your-dsf-fhir-server>/fhir/Task?_sort=_profile&status=draft` and use one of the `draft` Task resources for the `www.netzwerk-universitaetsmedizin.de | dataTrigger | 1.0` process.
