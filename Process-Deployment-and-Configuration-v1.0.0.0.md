@@ -6,7 +6,7 @@ Deploying this process plugin to the DSF involves copy the process jar-file and 
     ```
     wget https://github.com/num-codex/codex-processes-ap1/releases/download/v1.0.0.0/codex-process-data-transfer-1.0.0.0.jar
     ```
-    Make sure the file is readable by the bpe user or group, for example by executing:  
+    Make sure the file is readable by the bpe user or group (uid: 2202, gid: 2202), for example by executing:  
     ```
     sudo chmod 440 codex-process-data-transfer-1.0.0.0.jar
     sudo chown root:bpe codex-process-data-transfer-1.0.0.0.jar
