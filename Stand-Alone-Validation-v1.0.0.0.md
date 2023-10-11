@@ -3,7 +3,7 @@
 ToDo additional config options (Cache location, Proxy server), description of behavior and result format.
 
 1. The validation tool requires **Java 17** to run
-1. Unzip [codex-process-data-transfer-validator-1.0.o.0.zip (83MB)](https://github.com/num-codex/codex-processes-ap1/releases/download/v1.0.0.0/codex-process-data-transfer-validator-1.0.0.0.zip)
+1. Unzip [codex-process-data-transfer-validator-1.0.0.0.zip (83MB)](https://github.com/num-codex/codex-processes-ap1/releases/download/v1.0.0.0/codex-process-data-transfer-validator-1.0.0.0.zip)
 1. Edit application.properties with location of DFN client certificate and private-key  
     Default: `client_certificate.pem` and `client_private-key.pem` in execution folder
 1. Edit appplication.properties with private key password if private key is encrypted
