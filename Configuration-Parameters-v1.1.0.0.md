@@ -386,30 +386,6 @@
 - **Example:** `/run/secrets/validation_package_server_client_certificate_private_key.pem.password`
 
 
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_PACKAGE_CLIENT_PROXY_PASSWORD or DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_PACKAGE_CLIENT_PROXY_PASSWORD_FILE
-- **Property:** de.netzwerk.universitaetsmedizin.rdp.validation.package.client.proxy.password
-- **Required:** No
-- **Processes:** wwwnetzwerk-universitaetsmedizinde_dataSend
-- **Description:** Forwarding proxy server basic authentication password, set if the FHIR implementation guide package server can only be reached via a proxy server that requires basic authentication
-- **Recommendation:** Use docker secret file to configure by using `DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_PACKAGE_CLIENT_PROXY_PASSWORD_FILE`
-- **Example:** `/run/secrets/validation_package_server_proxy_basicauth.password`
-
-
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_PACKAGE_CLIENT_PROXY_SCHEMEHOSTPORT
-- **Property:** de.netzwerk.universitaetsmedizin.rdp.validation.package.client.proxy.schemeHostPort
-- **Required:** No
-- **Processes:** wwwnetzwerk-universitaetsmedizinde_dataSend
-- **Description:** Forwarding proxy server url, set if the FHIR implementation guide package server can only be reached via a proxy server
-- **Example:** `http://proxy.foo:8080`
-
-
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_PACKAGE_CLIENT_PROXY_USERNAME
-- **Property:** de.netzwerk.universitaetsmedizin.rdp.validation.package.client.proxy.username
-- **Required:** No
-- **Processes:** wwwnetzwerk-universitaetsmedizinde_dataSend
-- **Description:** Forwarding proxy server basic authentication username, set if the FHIR implementation guide package server can only be reached via a proxy server that requires basic authentication
-
-
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_PACKAGE_CLIENT_TIMEOUT_CONNECT
 - **Property:** de.netzwerk.universitaetsmedizin.rdp.validation.package.client.timeout.connect
 - **Required:** No
@@ -532,30 +508,6 @@
 - **Description:** Password to decrypt the private-key defined via `de.netzwerk.universitaetsmedizin.rdp.validation.valueset.expansion.client.authentication.certificate.private.key`
 - **Recommendation:** Use docker secret file to configure by using `DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_VALUESET_EXPANSION_CLIENT_AUTHENTICATION_CERTIFICATE_PRIVATE_KEY_PASSWORD_FILE`
 - **Example:** `/run/secrets/terminology_server_client_certificate_private_key.pem.password`
-
-
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_VALUESET_EXPANSION_CLIENT_PROXY_PASSWORD or DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_VALUESET_EXPANSION_CLIENT_PROXY_PASSWORD_FILE
-- **Property:** de.netzwerk.universitaetsmedizin.rdp.validation.valueset.expansion.client.proxy.password
-- **Required:** No
-- **Processes:** wwwnetzwerk-universitaetsmedizinde_dataSend
-- **Description:** Forwarding proxy server basic authentication password, set if the terminology server can only be reached via a proxy server that requires basic authentication
-- **Recommendation:** Use docker secret file to configure by using `DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_VALUESET_EXPANSION_CLIENT_PROXY_PASSWORD_FILE`
-- **Example:** `/run/secrets/terminology_server_proxy_basicauth.password`
-
-
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_VALUESET_EXPANSION_CLIENT_PROXY_SCHEMEHOSTPORT
-- **Property:** de.netzwerk.universitaetsmedizin.rdp.validation.valueset.expansion.client.proxy.schemeHostPort
-- **Required:** No
-- **Processes:** wwwnetzwerk-universitaetsmedizinde_dataSend
-- **Description:** Forwarding proxy server url, set if the terminology server can only be reached via a proxy server
-- **Example:** `http://proxy.foo:8080`
-
-
-### DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_VALUESET_EXPANSION_CLIENT_PROXY_USERNAME
-- **Property:** de.netzwerk.universitaetsmedizin.rdp.validation.valueset.expansion.client.proxy.username
-- **Required:** No
-- **Processes:** wwwnetzwerk-universitaetsmedizinde_dataSend
-- **Description:** Forwarding proxy server basic authentication username, set if the terminology server can only be reached via a proxy server that requires basic authentication
 
 
 ### DE_NETZWERK_UNIVERSITAETSMEDIZIN_RDP_VALIDATION_VALUESET_EXPANSION_CLIENT_TIMEOUT_CONNECT
