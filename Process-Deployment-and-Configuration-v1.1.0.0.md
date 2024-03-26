@@ -25,7 +25,6 @@ Make sure, that the excluded process list contains all processes, that you don't
         [...]
         wwwnetzwerk-universitaetsmedizinde_dataTranslate|1.1
         wwwnetzwerk-universitaetsmedizinde_dataReceive|1.1
-        medizininformatik-initiativede_reportReceive|1.1
 ```
 
 #### Typical configuration options: environment variables
