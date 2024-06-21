@@ -21,7 +21,7 @@ java -cp lib/*:codex-process-data-transfer-1.1.0.0.jar
 
 Windows (one line):
 ```
-java -cp lib/*;codex-process-data-transfer-1.1.0.0.jar 
+java -cp lib\*;codex-process-data-transfer-1.1.0.0.jar 
   de.netzwerk_universitaetsmedizin.codex.processes.data_transfer.validation.ValidationMain <file ...>
 ```
 
